@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Doughnut Kafe dijital menüsü: donut ve içecek menüsü. Ders projesidir.">
+  <title>Doughnut Kafe | Dijital Menü</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ust-resim"><img src="img/kafe.png" alt="Dantelli tabakta mavi pasta çizimi"></div>
+  <header>
+    <h1>Doughnut</h1>
+    <nav>
+      <a href="#menu">Menü</a>
+      <a href="#subemiz">Şubemiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="menu">
+      <h2>MENÜ</h2>
+      <div id="kategoriler" class="kategoriler">
+        <button type="button" data-kategori="donut" data-ad="Donutlar" aria-label="Donutlar"><img src="img/donut.jpg" alt="" onerror="this.remove()"></button>
+        <button type="button" data-kategori="sicak" data-ad="Sıcak İçecekler" aria-label="Sıcak İçecekler"><img src="img/sicak.jpg" alt="" onerror="this.remove()"></button>
+        <button type="button" data-kategori="soguk" data-ad="Soğuk İçecekler" aria-label="Soğuk İçecekler"><img src="img/soguk.jpg" alt="" onerror="this.remove()"></button>
+      </div>
+
+      <div id="urun-alani" hidden>
+        <button type="button" id="geri">← Kategoriler</button>
+        <h3 id="kategori-adi"></h3>
+        <div id="urunler" class="kartlar"></div>
+      </div>
+    </section>
+
+    <section id="subemiz">
+      <p class="kalp" aria-hidden="true">♡</p>
+      <h2>Seni bekliyoruz</h2>
+      <p>Şubemiz <strong>Afyonkarahisar / Erenler</strong>'dedir.</p>
+      <p>Her gün <strong>10.00 - 22.00</strong> saatleri arasında açığız.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Bu site bir Web Tasarımı ders projesidir, işletme temsilidir.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
