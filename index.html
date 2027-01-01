@@ -14,11 +14,17 @@
     <h1>Doughnut</h1>
     <nav>
       <a href="#menu">Menü</a>
+      <a href="#siparis">Sepet (<span id="sepet-adet">0</span>)</a>
       <a href="#subemiz">Şubemiz</a>
     </nav>
   </header>
 
   <main>
+    <section id="gunun">
+      <h2>Günün Özel Ürünü</h2>
+      <div id="gunun-kart" class="gunun-kart"></div>
+    </section>
+
     <section id="menu">
       <h2>MENÜ</h2>
       <div id="kategoriler" class="kategoriler">
@@ -32,6 +38,53 @@
         <h3 id="kategori-adi"></h3>
         <div id="urunler" class="kartlar"></div>
       </div>
+    </section>
+
+    <section id="siparis">
+      <h2>SİPARİŞ</h2>
+      <p id="sepet-bos">Sepetin boş. Menüden ürün ekleyebilirsin.</p>
+      <ul id="sepet-liste"></ul>
+      <p id="toplam" class="toplam"></p>
+
+      <form id="siparis-formu" hidden>
+        <fieldset>
+          <legend>Teslimat şekli</legend>
+          <label><input type="radio" name="teslimat" value="gelal" checked> Gel Al</label>
+          <label><input type="radio" name="teslimat" value="eve"> Eve Sipariş</label>
+        </fieldset>
+
+        <label for="ad">Ad Soyad</label>
+        <input id="ad" autocomplete="name" required>
+        <label for="telefon">Telefon</label>
+        <input id="telefon" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" pattern="0?5[0-9 ]{9,13}" required>
+
+        <div id="gelal-alani">
+          <label for="saat">Alış saati (10.00 - 22.00)</label>
+          <input id="saat" type="time" min="10:00" max="22:00" required>
+        </div>
+        <div id="adres-alani" hidden>
+          <label for="adres">Adres</label>
+          <textarea id="adres" rows="3" autocomplete="street-address" placeholder="Mahalle, sokak, bina ve daire no"></textarea>
+        </div>
+
+        <label for="odeme">Ödeme yöntemi</label>
+        <select id="odeme">
+          <option value="nakit">Nakit (teslimde)</option>
+          <option value="pos">Kart (teslimde)</option>
+          <option value="deneme">Online kart (deneme)</option>
+        </select>
+        <div id="kart-alani" hidden>
+          <p class="uyari">Bu bir deneme ödemesidir. Para çekilmez, gerçek kart bilgisi girilmez.</p>
+          <label for="kart-no">Deneme kart numarası</label>
+          <input id="kart-no" value="4242 4242 4242 4242" readonly>
+          <label for="kart-tarih">Son kullanma / CVC</label>
+          <input id="kart-tarih" value="12/30 - 123" readonly>
+        </div>
+
+        <p class="uyari">Ders projesidir: sipariş işletmeye iletilmez, bilgiler kaydedilmez.</p>
+        <button type="submit">Siparişi Tamamla</button>
+      </form>
+      <p id="mesaj" role="status"></p>
     </section>
 
     <section id="subemiz">
